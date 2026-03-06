@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dada Nimota Ajoke — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,300;1,300;1,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --midnight: #0a0814;
+    --deep-navy: #0f0d1e;
+    --navy: #130f2a;
+    --blue-dark: #1a1040;
+    --blue-mid: #2d1b69;
+    --blue-glow: #4f3aaa;
+    --blue-light: #7b5fe0;
+    --pink-deep: #8b1a4a;
+    --pink-hot: #c73b7a;
+    --pink-rose: #e8567e;
+    --pink-blush: #f48fb1;
+    --pink-glow: rgba(231, 86, 126, 0.18);
+    --blue-glow-soft: rgba(127, 95, 224, 0.18);
+    --text-main: #f0eaff;
+    --text-muted: #9e8fc5;
+    --text-faded: #5c4e80;
+    --gold: #c9a84c;
+  }
+
+- { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+body {
+background: var(–midnight);
+color: var(–text-main);
+font-family: ‘DM Sans’, sans-serif;
+font-weight: 300;
+overflow-x: hidden;
+cursor: none;
+}
+
+.cursor {
+width: 12px; height: 12px;
+background: var(–pink-rose);
+border-radius: 50%;
+position: fixed;
+pointer-events: none;
+z-index: 9999;
+transform: translate(-50%, -50%);
+transition: transform 0.1s ease, width 0.3s, height 0.3s, background 0.3s;
+mix-blend-mode: screen;
+}
+.cursor-ring {
+width: 36px; height: 36px;
+border: 1px solid rgba(228, 86, 126, 0.5);
+border-radius: 50%;
+position: fixed;
+pointer-events: none;
+z-index: 9998;
+transform: translate(-50%, -50%);
+transition: all 0.18s ease;
+}
+
+.bg-mesh {
+position: fixed; inset: 0; z-index: 0; pointer-events: none;
+background:
+radial-gradient(ellipse 60% 50% at 15% 20%, rgba(45,27,105,0.55) 0%, transparent 70%),
+radial-gradient(ellipse 50% 60% at 85% 75%, rgba(139,26,74,0.4) 0%, transparent 70%),
+radial-gradient(ellipse 40% 40% at 50% 50%, rgba(20,12,50,0.8) 0%, transparent 100%);
+}
+
+.noise {
+position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0.04;
+background-image: url(“data:image/svg+xml,%3Csvg viewBox=‘0 0 512 512’ xmlns=‘http://www.w3.org/2000/svg’%3E%3Cfilter id=‘n’%3E%3CfeTurbulence type=‘fractalNoise’ baseFrequency=‘0.9’ numOctaves=‘4’ stitchTiles=‘stitch’/%3E%3C/filter%3E%3Crect width=‘100%25’ height=‘100%25’ filter=‘url(%23n)’ opacity=‘1’/%3E%3C/svg%3E”);
+background-size: 200px 200px;
+}
+
+nav {
+position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+padding: 1.4rem 3rem;
+display: flex; justify-content: space-between; align-items: center;
+backdrop-filter: blur(20px);
+background: rgba(10,8,20,0.7);
+border-bottom: 1px solid rgba(228, 86, 126, 0.08);
+}
+.nav-logo {
+font-family: ‘Cormorant Garamond’, serif;
+font-style: italic;
+font-size: 1.3rem;
+color: var(–pink-blush);
+letter-spacing: 0.04em;
+}
+.nav-links { display: flex; gap: 2.5rem; list-style: none; }
+.nav-links a {
+text-decoration: none;
+font-size: 0.78rem;
+letter-spacing: 0.15em;
+text-transform: uppercase;
+color: var(–text-muted);
+transition: color 0.3s;
+}
+.nav-links a:hover { color: var(–pink-rose); }
+
+section { position: relative; z-index: 1; }
+
+#hero {
+min-height: 100vh;
+display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+padding: 8rem 3rem 4rem 8vw;
+overflow: hidden;
+}
+
+.hero-eyebrow {
+font-size: 0.72rem;
+letter-spacing: 0.25em;
+text-transform: uppercase;
+color: var(–pink-rose);
+margin-bottom: 1.5rem;
+opacity: 0;
+animation: fadeUp 0.8s ease 0.2s forwards;
+display: flex; align-items: center; gap: 1rem;
+}
+.hero-eyebrow::before {
+content: ‘’; width: 40px; height: 1px; background: var(–pink-rose); display: block;
+}
+
+.hero-name {
+font-family: ‘Playfair Display’, serif;
+font-size: clamp(3.5rem, 8vw, 7.5rem);
+font-weight: 900;
+line-height: 0.95;
+letter-spacing: -0.02em;
+opacity: 0;
+animation: fadeUp 0.9s ease 0.4s forwards;
+}
+.hero-name .line1 { color: var(–text-main); display: block; }
+.hero-name .line2 {
+display: block;
+background: linear-gradient(120deg, var(–pink-rose), var(–pink-blush), var(–blue-light));
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+background-clip: text;
+}
+
+.hero-title {
+font-family: ‘Cormorant Garamond’, serif;
+font-style: italic;
+font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+color: var(–text-muted);
+margin-top: 1.2rem;
+opacity: 0;
+animation: fadeUp 0.9s ease 0.6s forwards;
+font-weight: 300;
+}
+
+.hero-desc {
+max-width: 460px;
+font-size: 0.92rem;
+line-height: 1.8;
+color: var(–text-faded);
+margin-top: 2rem;
+opacity: 0;
+animation: fadeUp 0.9s ease 0.8s forwards;
+}
+
+.hero-cta {
+display: flex; gap: 1.2rem; margin-top: 2.8rem;
+opacity: 0;
+animation: fadeUp 0.9s ease 1s forwards;
+}
+
+.btn-primary {
+padding: 0.85rem 2.2rem;
+background: linear-gradient(135deg, var(–pink-deep), var(–pink-hot));
+color: #fff;
+text-decoration: none;
+font-size: 0.78rem;
+letter-spacing: 0.12em;
+text-transform: uppercase;
+border-radius: 2px;
+transition: all 0.3s;
+box-shadow: 0 0 30px rgba(199, 59, 122, 0.35);
+}
+.btn-primary:hover {
+transform: translateY(-2px);
+box-shadow: 0 0 50px rgba(199, 59, 122, 0.55);
+}
+.btn-outline {
+padding: 0.85rem 2.2rem;
+border: 1px solid rgba(228, 86, 126, 0.35);
+color: var(–pink-blush);
+text-decoration: none;
+font-size: 0.78rem;
+letter-spacing: 0.12em;
+text-transform: uppercase;
+border-radius: 2px;
+transition: all 0.3s;
+}
+.btn-outline:hover {
+background: rgba(228, 86, 126, 0.08);
+border-color: var(–pink-rose);
+transform: translateY(-2px);
+}
+
+.hero-location {
+position: absolute; bottom: 3rem; right: 3rem;
+font-size: 0.72rem;
+letter-spacing: 0.18em;
+text-transform: uppercase;
+color: var(–text-faded);
+display: flex; align-items: center; gap: 0.6rem;
+opacity: 0;
+animation: fadeIn 1s ease 1.4s forwards;
+}
+.hero-location::before { content: ‘📍’; font-size: 0.9rem; }
+
+.orb {
+position: absolute;
+border-radius: 50%;
+filter: blur(80px);
+pointer-events: none;
+animation: float 8s ease-in-out infinite;
+}
+.orb1 {
+width: 400px; height: 400px;
+background: radial-gradient(circle, rgba(75, 58, 170, 0.3), transparent 70%);
+top: 10%; right: 5%;
+animation-delay: 0s;
+}
+.orb2 {
+width: 300px; height: 300px;
+background: radial-gradient(circle, rgba(199, 59, 122, 0.25), transparent 70%);
+bottom: 20%; right: 20%;
+animation-delay: -3s;
+}
+
+@keyframes float {
+0%, 100% { transform: translateY(0px) scale(1); }
+50% { transform: translateY(-30px) scale(1.05); }
+}
+@keyframes fadeUp {
+from { opacity: 0; transform: translateY(30px); }
+to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+from { opacity: 0; }
+to { opacity: 1; }
+}
+
+.section-divider {
+width: 100%;
+height: 1px;
+background: linear-gradient(90deg, transparent, rgba(228,86,126,0.3), rgba(127,95,224,0.3), transparent);
+margin: 0;
+}
+
+#about {
+padding: 7rem 8vw;
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 6rem;
+align-items: center;
+}
+.about-label {
+font-size: 0.7rem;
+letter-spacing: 0.25em;
+text-transform: uppercase;
+color: var(–pink-rose);
+margin-bottom: 1.5rem;
+display: flex; align-items: center; gap: 1rem;
+}
+.about-label::before { content: ‘01’; color: var(–text-faded); font-size: 0.65rem; }
+
+.about-heading {
+font-family: ‘Playfair Display’, serif;
+font-size: clamp(2.2rem, 4vw, 3.5rem);
+line-height: 1.1;
+margin-bottom: 2rem;
+}
+.about-heading em { font-style: italic; color: var(–pink-blush); }
+
+.about-text {
+color: var(–text-muted);
+line-height: 1.9;
+font-size: 0.93rem;
+margin-bottom: 1.2rem;
+}
+
+.about-stats {
+display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2.5rem;
+}
+.stat-box {
+padding: 1.5rem;
+border: 1px solid rgba(228, 86, 126, 0.12);
+border-radius: 4px;
+background: rgba(228, 86, 126, 0.03);
+transition: all 0.3s;
+}
+.stat-box:hover {
+border-color: rgba(228, 86, 126, 0.35);
+background: rgba(228, 86, 126, 0.07);
+transform: translateY(-3px);
+}
+.stat-num {
+font-family: ‘Playfair Display’, serif;
+font-size: 2.2rem;
+font-weight: 700;
+background: linear-gradient(135deg, var(–pink-rose), var(–blue-light));
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+background-clip: text;
+}
+.stat-label { font-size: 0.75rem; color: var(–text-faded); margin-top: 0.3rem; letter-spacing: 0.08em; }
+
+.about-visual { position: relative; height: 500px; }
+.about-card-main {
+position: absolute;
+width: 280px; height: 360px;
+background: linear-gradient(160deg, var(–blue-mid), var(–pink-deep));
+border-radius: 8px;
+top: 50%; left: 50%;
+transform: translate(-50%, -50%) rotate(-4deg);
+box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+display: flex; flex-direction: column; justify-content: flex-end; padding: 2rem;
+}
+.about-card-main::before {
+content: ‘DNA’;
+font-family: ‘Playfair Display’, serif;
+font-size: 6rem;
+font-weight: 900;
+color: rgba(255,255,255,0.06);
+position: absolute;
+top: 1rem; left: 1rem;
+line-height: 1;
+}
+.about-card-main .card-name { font-family: ‘Playfair Display’, serif; font-size: 1.3rem; color: #fff; }
+.about-card-main .card-role { font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(–pink-blush); margin-top: 0.4rem; }
+.about-badge {
+position: absolute;
+padding: 0.6rem 1.2rem;
+background: var(–midnight);
+border: 1px solid rgba(127,95,224,0.4);
+border-radius: 30px;
+font-size: 0.72rem;
+letter-spacing: 0.1em;
+color: var(–blue-light);
+}
+.badge1 { top: 20px; right: 20px; }
+.badge2 { bottom: 60px; left: 10px; border-color: rgba(228,86,126,0.4); color: var(–pink-blush); }
+
+#skills {
+padding: 7rem 8vw;
+background: linear-gradient(180deg, transparent, rgba(20,10,45,0.5), transparent);
+}
+.section-header { text-align: center; margin-bottom: 4rem; }
+.section-label { font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(–pink-rose); margin-bottom: 1rem; display: block; }
+.section-title { font-family: ‘Playfair Display’, serif; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.1; }
+.section-title em { font-style: italic; color: var(–pink-blush); }
+
+.skills-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+gap: 1.5rem;
+margin-top: 3rem;
+}
+.skill-card {
+padding: 2rem;
+border: 1px solid rgba(255,255,255,0.05);
+border-radius: 6px;
+background: rgba(15,10,30,0.6);
+backdrop-filter: blur(10px);
+transition: all 0.4s;
+position: relative;
+overflow: hidden;
+}
+.skill-card::before {
+content: ‘’;
+position: absolute;
+top: 0; left: 0; right: 0; height: 2px;
+background: linear-gradient(90deg, var(–pink-hot), var(–blue-light));
+transform: scaleX(0);
+transform-origin: left;
+transition: transform 0.4s;
+}
+.skill-card:hover::before { transform: scaleX(1); }
+.skill-card:hover {
+border-color: rgba(228,86,126,0.2);
+transform: translateY(-6px);
+box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 30px rgba(199,59,122,0.1);
+}
+.skill-icon { font-size: 2rem; margin-bottom: 1rem; }
+.skill-name { font-family: ‘Playfair Display’, serif; font-size: 1.1rem; margin-bottom: 0.6rem; }
+.skill-desc { font-size: 0.82rem; color: var(–text-faded); line-height: 1.7; }
+.skill-bar-wrap { margin-top: 1.2rem; }
+.skill-bar-label { display: flex; justify-content: space-between; font-size: 0.7rem; color: var(–text-faded); margin-bottom: 0.4rem; }
+.skill-bar { height: 3px; background: rgba(255,255,255,0.06); border-radius: 2px; overflow: hidden; }
+.skill-bar-fill {
+height: 100%;
+background: linear-gradient(90deg, var(–pink-deep), var(–pink-rose), var(–blue-light));
+border-radius: 2px;
+transition: width 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+#certs { padding: 7rem 8vw; }
+.certs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 3.5rem; }
+.cert-card {
+padding: 2.5rem 2rem;
+border: 1px solid rgba(127,95,224,0.15);
+border-radius: 8px;
+background: linear-gradient(160deg, rgba(45,27,105,0.15), rgba(20,10,35,0.4));
+text-align: center;
+transition: all 0.4s;
+position: relative;
+overflow: hidden;
+}
+.cert-card::after {
+content: ‘’;
+position: absolute; inset: 0;
+background: linear-gradient(135deg, rgba(199,59,122,0.05), rgba(127,95,224,0.05));
+opacity: 0;
+transition: opacity 0.4s;
+}
+.cert-card:hover::after { opacity: 1; }
+.cert-card:hover { transform: translateY(-8px); border-color: rgba(127,95,224,0.4); box-shadow: 0 25px 60px rgba(45,27,105,0.3); }
+.cert-badge {
+width: 70px; height: 70px;
+border-radius: 50%;
+background: linear-gradient(135deg, var(–blue-mid), var(–pink-deep));
+display: flex; align-items: center; justify-content: center;
+font-size: 1.8rem;
+margin: 0 auto 1.5rem;
+box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+.cert-provider { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(–pink-rose); margin-bottom: 0.7rem; }
+.cert-title { font-family: ‘Playfair Display’, serif; font-size: 1.15rem; line-height: 1.3; margin-bottom: 0.8rem; }
+.cert-year { font-size: 0.75rem; color: var(–text-faded); letter-spacing: 0.1em; }
+.cert-tag {
+display: inline-block;
+margin-top: 1rem;
+padding: 0.3rem 0.9rem;
+background: rgba(127,95,224,0.12);
+border: 1px solid rgba(127,95,224,0.25);
+border-radius: 20px;
+font-size: 0.67rem;
+letter-spacing: 0.1em;
+text-transform: uppercase;
+color: var(–blue-light);
+}
+
+#projects { padding: 7rem 8vw; }
+.projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; margin-top: 3.5rem; }
+.project-card {
+border-radius: 8px; overflow: hidden;
+border: 1px solid rgba(255,255,255,0.05);
+background: rgba(10,8,20,0.8);
+transition: all 0.4s; position: relative;
+}
+.project-card:hover {
+transform: translateY(-8px);
+border-color: rgba(228,86,126,0.25);
+box-shadow: 0 30px 70px rgba(0,0,0,0.5), 0 0 40px rgba(199,59,122,0.12);
+}
+.project-card.featured { grid-column: 1 / -1; }
+.project-visual {
+height: 200px; position: relative; overflow: hidden;
+display: flex; align-items: center; justify-content: center;
+}
+.project-card.featured .project-visual { height: 280px; }
+.pv1 { background: linear-gradient(135deg, #1a0a3a, #3d1060, #8b1a4a); }
+.pv2 { background: linear-gradient(135deg, #0a1a3a, #1a3a6a, #2d1b69); }
+.pv3 { background: linear-gradient(135deg, #2a0a1a, #6a1040, #c73b7a); }
+.pv4 { background: linear-gradient(135deg, #0a0a2a, #2d1b69, #4f3aaa); }
+.pv5 { background: linear-gradient(135deg, #1a0a2a, #4a1a5a, #8b1a4a); }
+.project-visual-text {
+font-family: ‘Playfair Display’, serif;
+font-size: 5rem; font-weight: 900;
+color: rgba(255,255,255,0.05);
+letter-spacing: -0.05em; position: absolute;
+}
+.project-visual-icon { font-size: 3rem; position: relative; z-index: 1; filter: drop-shadow(0 0 20px rgba(228,86,126,0.5)); }
+.project-content { padding: 1.8rem 2rem; }
+.project-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.ptag {
+padding: 0.25rem 0.75rem;
+background: rgba(199,59,122,0.1);
+border: 1px solid rgba(199,59,122,0.2);
+border-radius: 20px;
+font-size: 0.65rem; letter-spacing: 0.12em;
+text-transform: uppercase; color: var(–pink-blush);
+}
+.project-name { font-family: ‘Playfair Display’, serif; font-size: 1.3rem; margin-bottom: 0.7rem; line-height: 1.2; }
+.project-desc { font-size: 0.83rem; color: var(–text-faded); line-height: 1.75; }
+.project-link {
+display: inline-flex; align-items: center; gap: 0.5rem;
+margin-top: 1.2rem; font-size: 0.75rem; letter-spacing: 0.12em;
+text-transform: uppercase; color: var(–pink-rose);
+text-decoration: none; transition: gap 0.3s;
+}
+.project-link:hover { gap: 0.9rem; }
+.project-link::after { content: ‘→’; }
+
+#experience { padding: 7rem 8vw; background: linear-gradient(180deg, transparent, rgba(20,10,45,0.4), transparent); }
+.timeline { max-width: 800px; margin: 3.5rem auto 0; }
+.timeline-item {
+display: grid; grid-template-columns: 120px 1fr;
+gap: 2.5rem; padding-bottom: 3.5rem; position: relative;
+}
+.timeline-item:not(:last-child)::after {
+content: ‘’;
+position: absolute;
+left: 60px; top: 10px; bottom: 0; width: 1px;
+background: linear-gradient(180deg, rgba(228,86,126,0.4), rgba(228,86,126,0.05));
+}
+.timeline-date { text-align: right; font-size: 0.72rem; letter-spacing: 0.12em; color: var(–text-faded); padding-top: 0.3rem; text-transform: uppercase; }
+.timeline-dot { position: absolute; left: 56px; top: 6px; width: 9px; height: 9px; border-radius: 50%; background: var(–pink-rose); box-shadow: 0 0 12px var(–pink-rose); }
+.timeline-content { padding-left: 1rem; }
+.timeline-role { font-family: ‘Playfair Display’, serif; font-size: 1.15rem; margin-bottom: 0.3rem; }
+.timeline-company { font-size: 0.78rem; letter-spacing: 0.12em; color: var(–pink-blush); text-transform: uppercase; margin-bottom: 0.8rem; }
+.timeline-desc { font-size: 0.83rem; color: var(–text-faded); line-height: 1.8; }
+
+#contact { padding: 7rem 8vw 5rem; text-align: center; }
+.contact-wrap {
+max-width: 600px; margin: 3.5rem auto 0; padding: 3.5rem;
+border: 1px solid rgba(228,86,126,0.15); border-radius: 12px;
+background: linear-gradient(160deg, rgba(45,27,105,0.1), rgba(139,26,74,0.08));
+backdrop-filter: blur(20px);
+}
+.contact-email-label { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(–text-faded); margin-bottom: 0.8rem; }
+.contact-email {
+font-family: ‘Playfair Display’, serif;
+font-size: 1.4rem; color: var(–pink-blush);
+text-decoration: none; display: block;
+margin-bottom: 2rem; transition: color 0.3s;
+}
+.contact-email:hover { color: var(–pink-rose); }
+.contact-social { display: flex; justify-content: center; gap: 1rem; margin-top: 2rem; }
+.social-btn {
+padding: 0.6rem 1.4rem;
+border: 1px solid rgba(228,86,126,0.2);
+border-radius: 30px; font-size: 0.72rem;
+letter-spacing: 0.12em; text-transform: uppercase;
+color: var(–text-muted); text-decoration: none; transition: all 0.3s;
+}
+.social-btn:hover { border-color: var(–pink-rose); color: var(–pink-blush); background: rgba(228,86,126,0.07); }
+
+footer {
+padding: 2rem 8vw;
+border-top: 1px solid rgba(255,255,255,0.04);
+display: flex; justify-content: space-between; align-items: center;
+font-size: 0.72rem; color: var(–text-faded); letter-spacing: 0.08em;
+position: relative; z-index: 1;
+}
+
+.reveal { opacity: 1; transform: translateY(0); transition: all 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+@media (max-width: 768px) {
+nav { padding: 1.2rem 1.5rem; }
+.nav-links { display: none; }
+#hero { padding: 7rem 1.5rem 4rem; }
+#about { grid-template-columns: 1fr; gap: 3rem; padding: 5rem 1.5rem; }
+.about-visual { height: 300px; }
+.certs-grid { grid-template-columns: 1fr; }
+.projects-grid { grid-template-columns: 1fr; }
+.project-card.featured { grid-column: 1; }
+#skills, #projects, #experience, #contact { padding: 5rem 1.5rem; }
+.timeline-item { grid-template-columns: 80px 1fr; gap: 1.5rem; }
+.timeline-item::after { left: 40px; }
+.timeline-dot { left: 36px; }
+.contact-wrap { padding: 2rem 1.5rem; }
+footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+}
+</style>
+
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<div class="bg-mesh"></div>
+<div class="noise"></div>
+
+<nav>
+  <div class="nav-logo">Dada Nimota Ajoke</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#certs">Certs</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section id="hero">
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <span class="hero-eyebrow">Media · Communication · Content</span>
+  <h1 class="hero-name">
+    <span class="line1">Dada Nimota</span>
+    <span class="line2">Ajoke</span>
+  </h1>
+  <p class="hero-title">Mass Communication Graduate & Content Creator</p>
+  <p class="hero-desc">A storyteller at heart — blending the art of communication with the power of digital media to craft narratives that connect, inspire, and endure.</p>
+  <div class="hero-location">Lagos & Ogun State, Nigeria</div>
+</section>
+
+<div class="section-divider"></div>
+
+<section id="about">
+  <div class="about-left reveal">
+    <div class="about-label">About Me</div>
+    <h2 class="about-heading">Words have <em>always</em> been my world</h2>
+    <p class="about-text">I'm Dada Nimota Ajoke — a passionate communicator, content creator, and storyteller based across Lagos and Ogun State, Nigeria. My journey began with a deep love for language, refined through a degree in Mass Communication.</p>
+    <p class="about-text">From crafting compelling social media content to exploring the depth of English literature, I bring creativity, precision, and a unique cultural voice to everything I create. Dark aesthetics, bold ideas, and authentic storytelling define my creative identity.</p>
+    <div class="about-stats">
+      <div class="stat-box"><div class="stat-num">3+</div><div class="stat-label">Springpod Certifications</div></div>
+      <div class="stat-box"><div class="stat-num">5+</div><div class="stat-label">Projects Completed</div></div>
+      <div class="stat-box"><div class="stat-num">2+</div><div class="stat-label">Years Creating</div></div>
+      <div class="stat-box"><div class="stat-num">NG</div><div class="stat-label">Lagos · Ogun State</div></div>
+    </div>
+  </div>
+  <div class="about-visual reveal">
+    <div class="about-card-main">
+      <div class="card-name">Dada Nimota Ajoke</div>
+      <div class="card-role">Content Creator & Communicator</div>
+    </div>
+    <div class="about-badge badge1">✦ Mass Communication</div>
+    <div class="about-badge badge2">✦ Lagos, Nigeria</div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<section id="skills">
+  <div class="section-header reveal">
+    <span class="section-label">02 — What I Do</span>
+    <h2 class="section-title">Core <em>Skills</em> & Expertise</h2>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-card reveal">
+      <div class="skill-icon">✍🏾</div>
+      <div class="skill-name">Content Writing</div>
+      <div class="skill-desc">Crafting engaging written content across blogs, articles, scripts, and captions that resonates with target audiences.</div>
+      <div class="skill-bar-wrap"><div class="skill-bar-label"><span>Proficiency</span><span>90%</span></div><div class="skill-bar"><div class="skill-bar-fill" style="width:90%"></div></div></div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">📱</div>
+      <div class="skill-name">Social Media Content</div>
+      <div class="skill-desc">Creating scroll-stopping social media strategies and content for platforms like Instagram, Twitter/X, and LinkedIn.</div>
+      <div class="skill-bar-wrap"><div class="skill-bar-label"><span>Proficiency</span><span>88%</span></div><div class="skill-bar"><div class="skill-bar-fill" style="width:88%"></div></div></div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">📖</div>
+      <div class="skill-name">English Literature</div>
+      <div class="skill-desc">Deep appreciation and analysis of literary works, enabling rich, layered storytelling and editorial excellence.</div>
+      <div class="skill-bar-wrap"><div class="skill-bar-label"><span>Proficiency</span><span>85%</span></div><div class="skill-bar"><div class="skill-bar-fill" style="width:85%"></div></div></div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">🎙️</div>
+      <div class="skill-name">Mass Communication</div>
+      <div class="skill-desc">Academic grounding in media theory, journalism, PR, and broadcasting — applying it practically in every project.</div>
+      <div class="skill-bar-wrap"><div class="skill-bar-label"><span>Proficiency</span><span>92%</span></div><div class="skill-bar"><div class="skill-bar-fill" style="width:92%"></div></div></div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">🎨</div>
+      <div class="skill-name">Brand Storytelling</div>
+      <div class="skill-desc">Helping brands find and express their authentic voice through consistent, purposeful narrative strategies.</div>
+      <div class="skill-bar-wrap"><div class="skill-bar-label"><span>Proficiency</span><span>82%</span></div><div class="skill-bar"><div class="skill-bar-fill" style="width:82%"></div></div></div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">🔍</div>
+      <div class="skill-name">Research & Analysis</div>
+      <div class="skill-desc">Thorough research skills developed through academic study, informing data-driven, credible content production.</div>
+      <div class="skill-bar-wrap"><div class="skill-bar-label"><span>Proficiency</span><span>80%</span></div><div class="skill-bar"><div class="skill-bar-fill" style="width:80%"></div></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<section id="certs">
+  <div class="section-header reveal">
+    <span class="section-label">03 — Credentials</span>
+    <h2 class="section-title">Springpod <em>Certifications</em></h2>
+  </div>
+  <div class="certs-grid">
+    <div class="cert-card reveal">
+      <div class="cert-badge">📚</div>
+      <div class="cert-provider">Springpod</div>
+      <div class="cert-title">English Literature</div>
+      <div class="cert-year">Online Certification</div>
+      <span class="cert-tag">Humanities</span>
+    </div>
+    <div class="cert-card reveal">
+      <div class="cert-badge">📲</div>
+      <div class="cert-provider">Springpod</div>
+      <div class="cert-title">Social Media Content Creation</div>
+      <div class="cert-year">Online Certification</div>
+      <span class="cert-tag">Digital Media</span>
+    </div>
+    <div class="cert-card reveal">
+      <div class="cert-badge">🎓</div>
+      <div class="cert-provider">Springpod</div>
+      <div class="cert-title">Professional Development</div>
+      <div class="cert-year">Online Certification</div>
+      <span class="cert-tag">Career Ready</span>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<section id="projects">
+  <div class="section-header reveal">
+    <span class="section-label">04 — Portfolio</span>
+    <h2 class="section-title">Featured <em>Work</em></h2>
+  </div>
+  <div class="projects-grid">
+    <div class="project-card featured reveal">
+      <div class="project-visual pv1">
+        <div class="project-visual-text">BLOG</div>
+        <div class="project-visual-icon">✍🏾</div>
+      </div>
+      <div class="project-content">
+        <div class="project-tags"><span class="ptag">Writing</span><span class="ptag">Culture</span><span class="ptag">Substack</span></div>
+        <div class="project-name">The Dark Ink — Editorial Blog</div>
+        <div class="project-desc">Founded a culture and identity editorial blog on Substack exploring African womanhood, storytelling, and creative life through an Afrocentric lens. Published long-form articles including the widely-shared essay "The Nigerian Woman's Voice: Why Our Stories Deserve to Be Told."</div>
+        <a href="https://substack.com/@dadanimotaajoke" target="_blank" class="project-link">Read Articles</a>
+      </div>
+    </div>
+    <div class="project-card reveal">
+      <div class="project-visual pv2">
+        <div class="project-visual-text">BRAND</div>
+        <div class="project-visual-icon">📲</div>
+      </div>
+      <div class="project-content">
+        <div class="project-tags"><span class="ptag">Social Media</span><span class="ptag">Strategy</span><span class="ptag">Copywriting</span></div>
+        <div class="project-name">Asa Brand — Social Media Campaign</div>
+        <div class="project-desc">Developed a full 60-day content calendar and copy strategy for an emerging Lagos-based African fashion brand. Created 34 content pieces including captions, reel scripts and story sequences. Boosted engagement by 68% and grew following by 1,240 in 60 days.</div>
+        <a href="https://drive.google.com/file/d/1q3IsDuFFqfNoOUltQXBzOHgegvEfQv8A/view?usp=drivesdk" target="_blank" class="project-link">See Campaign</a>
+      </div>
+    </div>
+    <div class="project-card reveal">
+      <div class="project-visual pv3">
+        <div class="project-visual-text">𝕏</div>
+        <div class="project-visual-icon">💬</div>
+      </div>
+      <div class="project-content">
+        <div class="project-tags"><span class="ptag">Twitter/X</span><span class="ptag">Community</span><span class="ptag">Brand Voice</span></div>
+        <div class="project-name">Zova — Twitter/X Brand Strategy</div>
+        <div class="project-desc">Built a complete Twitter/X brand voice and community management strategy for Zova, a Nigerian fintech startup. Grew engagement by 312%, gained 8,400 new followers and achieved 4.2M impressions in 90 days. Account ranked Top 5 fintech on Nigerian Twitter.</div>
+        <a href="https://drive.google.com/file/d/1zlKLtTeIufJ9TqfAFHwHG5WjwdmfeCQE/view?usp=drivesdk" target="_blank" class="project-link">View Strategy</a>
+      </div>
+    </div>
+    <div class="project-card reveal">
+      <div class="project-visual pv4">
+        <div class="project-visual-text">LIT</div>
+        <div class="project-visual-icon">📖</div>
+      </div>
+      <div class="project-content">
+        <div class="project-tags"><span class="ptag">Literature</span><span class="ptag">Editorial</span><span class="ptag">Research</span></div>
+        <div class="project-name">African Literature Reading Guide</div>
+        <div class="project-desc">Researched and wrote an in-depth reading guide covering five essential works of African literature — from Chinua Achebe to Chimamanda Ngozi Adichie. Each entry features literary analysis, key themes and contemporary relevance. Distributed to university students across Nigeria.</div>
+        <a href="https://drive.google.com/file/d/1OskoAE-A9E7PJA6kXjGdi84NzZnurc3R/view?usp=drivesdk" target="_blank" class="project-link">Read Guide</a>
+      </div>
+    </div>
+    <div class="project-card reveal">
+      <div class="project-visual pv5">
+        <div class="project-visual-text">FILM</div>
+        <div class="project-visual-icon">🎬</div>
+      </div>
+      <div class="project-content">
+        <div class="project-tags"><span class="ptag">Storytelling</span><span class="ptag">Scriptwriting</span></div>
+        <div class="project-name">Idagbasoke — Short Film Storybook</div>
+        <div class="project-desc">Wrote and illustrated a short film storybook following Sade, a young woman from Sagamu, Ogun State, who earns a scholarship to Columbia University in New York. A story about growth, family, identity and the courage to choose yourself.</div>
+        <a href="https://docs.google.com/document/d/197h11ULr4RJPM_vWPMXmIOLu8ihBR7BW/edit?usp=drivesdk" target="_blank" class="project-link">Read Story</a>
+      </div>
+    </div>
+    <div class="project-card reveal">
+      <div class="project-visual" style="background: linear-gradient(135deg,#1a0a28,#3d1a6e,#5e2d9e); height:200px; position:relative; overflow:hidden; display:flex; align-items:center; justify-content:center;">
+        <div class="project-visual-text">DOC</div>
+        <div class="project-visual-icon">👑</div>
+      </div>
+      <div class="project-content">
+        <div class="project-tags"><span class="ptag">Documentary</span><span class="ptag">Scriptwriting</span><span class="ptag">Yoruba Media</span></div>
+        <div class="project-name">Iya Wa — Documentary Script</div>
+        <div class="project-desc">Wrote a 30-minute documentary script profiling three pioneering women in Yoruba-language media — a veteran radio broadcaster, a television producer, and a digital content creator. The script weaves English and Yoruba to celebrate the women who kept a language and culture alive through media.</div>
+        <a href="https://docs.google.com/document/d/1VJi5AkXtnmSBx4UYfFCUlO4j0-t_9v_4/edit?usp=drivesdk" target="_blank" class="project-link">View Script</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<section id="experience">
+  <div class="section-header reveal">
+    <span class="section-label">05 — Journey</span>
+    <h2 class="section-title">Experience & <em>Education</em></h2>
+  </div>
+  <div class="timeline">
+    <div class="timeline-item reveal">
+      <div class="timeline-date"></div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <div class="timeline-role">Freelance Content Creator & Copywriter</div>
+        <div class="timeline-company">Self-Employed · Lagos, Nigeria</div>
+        <div class="timeline-desc">Creating content for brands, blogs, and social media pages across various industries. Specializing in lifestyle, fashion, and social commentary niches with a distinctly Nigerian voice.</div>
+      </div>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-date"></div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <div class="timeline-role">Social Media Content Creation — Certified</div>
+        <div class="timeline-company">Springpod · Online</div>
+        <div class="timeline-desc">Completed an intensive online program covering content strategy, platform algorithms, audience engagement, and creative production for social media platforms.</div>
+      </div>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-date"></div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <div class="timeline-role">English Literature — Certified</div>
+        <div class="timeline-company">Springpod · Online</div>
+        <div class="timeline-desc">Deepened literary analysis skills through structured online learning, exploring canonical and contemporary texts with a focus on narrative techniques and critical thinking.</div>
+      </div>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-date"></div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <div class="timeline-role">B.Sc. Mass Communication</div>
+        <div class="timeline-company">Olabisi Onabanjo University · Ogun State, Nigeria</div>
+        <div class="timeline-desc">Studied journalism, broadcasting, public relations, media theory, and communication research. Built a strong foundation in both print and digital media practices with a focus on African media landscapes.</div>
+      </div>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-date"></div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <div class="timeline-role">OND Mass Communication</div>
+        <div class="timeline-company">Moshood Abiola Polytechnic · Ogun State, Nigeria</div>
+        <div class="timeline-desc">Completed an Ordinary National Diploma in Mass Communication covering media writing, broadcasting fundamentals, journalism ethics, and communication theory. Foundation for further academic study in the field.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- CONTACT -->
+
+<section id="contact">
+  <div class="section-header reveal">
+    <span class="section-label">06 — Let's Talk</span>
+    <h2 class="section-title">Get In <em>Touch</em></h2>
+  </div>
+  <div class="contact-wrap reveal">
+    <div class="contact-email-label">Email</div>
+    <a href="mailto:dadanimota8@gmail.com" class="contact-email">dadanimota8@gmail.com</a>
+  </div>
+</section>
+
+<footer>
+  <span>© Dada Nimota Ajoke</span>
+  <span>Lagos & Ogun State, Nigeria</span>
+  <span>Made with ✦ passion</span>
+</footer>
+
+<script>
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx = 0, my = 0, rx = 0, ry = 0;
+
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cursor.style.left = mx + 'px';
+  cursor.style.top = my + 'px';
+});
+
+function animateRing() {
+  rx += (mx - rx) * 0.12;
+  ry += (my - ry) * 0.12;
+  ring.style.left = rx + 'px';
+  ring.style.top = ry + 'px';
+  requestAnimationFrame(animateRing);
+}
+animateRing();
+
+document.querySelectorAll('a, button, .skill-card, .cert-card, .project-card').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    cursor.style.width = '20px';
+    cursor.style.height = '20px';
+    cursor.style.background = 'var(--blue-light)';
+  });
+  el.addEventListener('mouseleave', () => {
+    cursor.style.width = '12px';
+    cursor.style.height = '12px';
+    cursor.style.background = 'var(--pink-rose)';
+  });
+});
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 80);
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+const barObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.querySelectorAll('.skill-bar-fill').forEach(bar => {
+        const w = bar.style.width;
+        bar.style.width = '0';
+        setTimeout(() => { bar.style.width = w; }, 100);
+      });
+    }
+  });
+}, { threshold: 0.3 });
+
+document.querySelectorAll('.skill-card').forEach(el => barObserver.observe(el));
+</script>
+
+</body>
+</html>
